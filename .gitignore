@@ -1,0 +1,85 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables
+.env
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# PyInstaller
+*.spec
+*.manifest
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Build artifacts
+API_Mantenimiento_Package.zip
+API_Mantenimiento_Complete.zip
+API_Mantenimiento_Ejecutable.zip
+
+# Shared repository content (keep structure, not content)
+shared_repo/informes/*.pdf
+shared_repo/json/*.json
+shared_repo/logos/*.png
+shared_repo/logos/*.jpg
+shared_repo/portada/*.jpg
+shared_repo/portada/*.png
+shared_repo/fotos_informes/*
+
+# Keep directory structure
+!shared_repo/informes/.gitkeep
+!shared_repo/json/.gitkeep
+!shared_repo/logos/.gitkeep
+!shared_repo/portada/.gitkeep
+!shared_repo/fotos_informes/.gitkeep
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Backup files
+*.bak
+*.backup
+*~

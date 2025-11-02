@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-gray-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Mantenimiento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body class="h-full">
+    <div id="app" class="min-h-full">
+        <div class="bg-gray-800 pb-32">
+            <nav class="bg-gray-800">
+                <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
+                    <div class="border-b border-gray-700">
+                        <div class="flex h-16 items-center justify-between px-4 sm:px-0">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0">
+                                    <img class="h-8 w-8" src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=500" alt="Logo">
+                                </div>
+                                <div class="ml-10 flex items-baseline space-x-4">
+                                    <h1 class="text-white text-xl font-semibold">Sistema de Informes de Mantenimiento</h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <header class="py-10">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <h1 class="text-3xl font-bold tracking-tight text-white">Nuevo Informe de Mantenimiento</h1>
+                </div>
+            </header>
+        </div>
+
+        <main class="-mt-32">
+            <div class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+                <div class="rounded-lg bg-white px-5 py-6 shadow sm:px-6">
+                    <!-- Formulario -->
+                    <form @submit.prevent="submitForm" class="space-y-8 divide-y divide-gray-200">
+                        <!-- Sección de Configuración del Repositorio -->
+                        <div class="space-y-8 divide-y divide-gray-200">
+                            <div>
+                                <div>
+                                    <h3 class="text-lg font-medium leading-6 text-gray-900">Configuración del Repositorio</h3>
+                                    <p class="mt-1 text-sm text-gray-500">Información sobre el repositorio compartido donde se almacenarán los archivos.</p>
+                                </div>
+
+                                <div class="mt-6 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+                                    <div class="sm:col-span-4">
+                                        <label for="base_path" class="block text-sm font-medium text-gray-700">Ruta Base del Repositorio</label>
+                                        <div class="mt-1">
+                                            <input type="text" v-model="form.repository.base_path" id="base_path" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="sm:col-span-4">
+                                        <label for="access_url" class="block text-sm font-medium text-gray-700">URL de Acceso (opcional)</label>
+                                        <div class="mt-1">
+                                            <input type="url" v-model="form.repository.access_url" id="access_url" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Información del Ticket -->
+                            <div class="pt-8">
+                                <div>
+                                    <h3 class="text-lg font-medium leading-6 text-gray-900">Información del Ticket</h3>
+                                    <p class="mt-1 text-sm text-gray-500">Detalles sobre el ticket de mantenimiento.</p>
+                                </div>
+
+                                <div class="mt-6 grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+                                    <div class="sm:col-span-3">
+                                        <label for="ticket" class="block text-sm font-medium text-gray-700">Número de Ticket</label>
+                                        <div class="mt-1">
+                                            <input type="text" v-model="form.ticket" id="ticket" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="sm:col-span-3">
+                                        <label for="fecha_ticket" class="block text-sm font-medium text-gray-700">Fecha del Ticket</label>
+                                        <div class="mt-1">
+                                            <input type="date" v-model="form.fecha_ticket" id="fecha_ticket" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="sm:col-span-4">
+                                        <label for="instrumento" class="block text-sm font-medium text-gray-700">Instrumento</label>
+                                        <div class="mt-1">
+                                            <input type="text" v-model="form.instrumento" id="instrumento" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="sm:col-span-6">
+                                        <label for="solicitud" class="block text-sm font-medium text-gray-700">Solicitud</label>
+                                        <div class="mt-1">
+                                            <textarea v-model="form.solicitud" id="solicitud" rows="3" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="sm:col-span-6">
+                                        <label for="mensajes" class="block text-sm font-medium text-gray-700">Mensajes</label>
+                                        <div class="mt-1">
+                                            <textarea v-model="form.mensajes" id="mensajes" rows="3" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="sm:col-span-3">
+                                        <label for="fecha_realizacion" class="block text-sm font-medium text-gray-700">Fecha de Realización</label>
+                                        <div class="mt-1">
+                                            <input type="date" v-model="form.fecha_realizacion" id="fecha_realizacion" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="sm:col-span-4">
+                                        <label for="operarios" class="block text-sm font-medium text-gray-700">Operarios</label>
+                                        <div class="mt-1">
+                                            <input type="text" v-model="operariosInput" id="operarios" placeholder="Nombres separados por comas" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tareas -->
+                            <div class="pt-8">
+                                <div>
+                                    <h3 class="text-lg font-medium leading-6 text-gray-900">Tareas Realizadas</h3>
+                                    <p class="mt-1 text-sm text-gray-500">Detalles de las tareas realizadas durante el mantenimiento.</p>
+                                </div>
+
+                                <div class="mt-6 space-y-6">
+                                    <div v-for="(tarea, index) in form.tareas" :key="index" class="border rounded-lg p-4 bg-gray-50">
+                                        <div class="grid grid-cols-1 gap-y-6 gap-x-4 sm:grid-cols-6">
+                                            <div class="sm:col-span-4">
+                                                <label :for="'tarea_'+index" class="block text-sm font-medium text-gray-700">Tarea</label>
+                                                <div class="mt-1">
+                                                    <select v-model="tarea.tarea" :id="'tarea_'+index" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required>
+                                                        <option v-for="t in tareasDisponibles" :key="t" :value="t">{{ t }}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="sm:col-span-6">
+                                                <label :for="'texto_'+index" class="block text-sm font-medium text-gray-700">Descripción</label>
+                                                <div class="mt-1">
+                                                    <textarea v-model="tarea.texto" :id="'texto_'+index" rows="3" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm" required></textarea>
+                                                </div>
+                                            </div>
+
+                                            <div class="sm:col-span-6">
+                                                <label class="block text-sm font-medium text-gray-700">Fotos</label>
+                                                <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+                                                    <div class="space-y-1 text-center">
+                                                        <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                                                            <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                                        </svg>
+                                                        <div class="flex text-sm text-gray-600">
+                                                            <label :for="'file-upload-'+index" class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-indigo-500">
+                                                                <span>Subir fotos</span>
+                                                                <input :id="'file-upload-'+index" :name="'file-upload-'+index" type="file" class="sr-only" multiple accept="image/*" @change="handleFileUpload($event, index)">
+                                                            </label>
+                                                            <p class="pl-1">o arrastrar y soltar</p>
+                                                        </div>
+                                                        <p class="text-xs text-gray-500">PNG, JPG, GIF hasta 10MB</p>
+                                                    </div>
+                                                </div>
+                                                <div v-if="tarea.fotos.length > 0" class="mt-4 grid grid-cols-2 gap-4">
+                                                    <div v-for="(foto, fotoIndex) in tarea.fotos" :key="fotoIndex" class="relative">
+                                                        <img :src="URL.createObjectURL(foto)" class="h-24 w-24 object-cover rounded-lg">
+                                                        <button type="button" @click="removeFoto(index, fotoIndex)" class="absolute top-0 right-0 -mt-2 -mr-2 p-1 rounded-full bg-red-500 text-white hover:bg-red-600">
+                                                            <span class="sr-only">Eliminar</span>
+                                                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                                            </svg>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-4 flex justify-end">
+                                            <button type="button" @click="removeTarea(index)" class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+                                                Eliminar Tarea
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex justify-end">
+                                        <button type="button" @click="addTarea" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                            <svg class="-ml-1 mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                                <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" />
+                                            </svg>
+                                            Añadir Tarea
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-5">
+                            <div class="flex justify-end">
+                                <button type="button" @click="resetForm" class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                    Cancelar
+                                </button>
+                                <button type="submit" class="ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                    Generar Informe
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notificaciones -->
+    <div aria-live="assertive" class="fixed inset-0 flex items-end px-4 py-6 pointer-events-none sm:p-6 sm:items-start z-50">
+        <div class="w-full flex flex-col items-center space-y-4 sm:items-end">
+            <div v-if="notification.show" :class="{'bg-green-500': notification.type === 'success', 'bg-red-500': notification.type === 'error'}" class="max-w-sm w-full bg-white shadow-lg rounded-lg pointer-events-auto ring-1 ring-black ring-opacity-5 overflow-hidden">
+                <div class="p-4">
+                    <div class="flex items-center">
+                        <div class="flex-1 w-0 p-2">
+                            <p class="text-sm font-medium text-gray-900">
+                                {{ notification.message }}
+                            </p>
+                        </div>
+                        <div class="ml-4 flex-shrink-0 flex">
+                            <button @click="notification.show = false" class="bg-white rounded-md inline-flex text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                <span class="sr-only">Cerrar</span>
+                                <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+<script>
+const { createApp } = Vue
+
+createApp({
+    data() {
+        return {
+            form: {
+                repository: {
+                    base_path: '',
+                    photos_dir: 'fotos',
+                    reports_dir: 'informes',
+                    json_dir: 'json',
+                    access_url: ''
+                },
+                ticket: '',
+                fecha_ticket: '',
+                instrumento: '',
+                solicitud: '',
+                mensajes: '',
+                fecha_realizacion: '',
+                operarios: [],
+                tareas: []
+            },
+            operariosInput: '',
+            notification: {
+                show: false,
+                message: '',
+                type: 'success'
+            },
+            tareasDisponibles: [
+                'Revisión antena',
+                'Mantenimiento preventivo',
+                'Sustitución equipo',
+                'Actualización firmware',
+                'Limpieza general'
+            ]
+        }
+    },
+    methods: {
+        addTarea() {
+            this.form.tareas.push({
+                tarea: '',
+                texto: '',
+                fotos: []
+            })
+        },
+        removeTarea(index) {
+            this.form.tareas.splice(index, 1)
+        },
+        handleFileUpload(event, tareaIndex) {
+            const files = Array.from(event.target.files)
+            if (files.length > 4) {
+                this.showNotification('Máximo 4 fotos por tarea', 'error')
+                return
+            }
+            this.form.tareas[tareaIndex].fotos = files
+        },
+        removeFoto(tareaIndex, fotoIndex) {
+            this.form.tareas[tareaIndex].fotos.splice(fotoIndex, 1)
+        },
+        showNotification(message, type = 'success') {
+            this.notification = {
+                show: true,
+                message,
+                type
+            }
+            setTimeout(() => {
+                this.notification.show = false
+            }, 5000)
+        },
+        async submitForm() {
+            try {
+                const formData = new FormData()
+                
+                // Añadir datos básicos
+                formData.append('repository', JSON.stringify(this.form.repository))
+                formData.append('ticket', this.form.ticket)
+                formData.append('fecha_ticket', this.form.fecha_ticket)
+                formData.append('instrumento', this.form.instrumento)
+                formData.append('solicitud', this.form.solicitud)
+                formData.append('mensajes', this.form.mensajes)
+                formData.append('fecha_realizacion', this.form.fecha_realizacion)
+                formData.append('operarios', this.operariosInput)
+                
+                // Añadir tareas y fotos
+                this.form.tareas.forEach((tarea, index) => {
+                    const tareaData = {
+                        tarea: tarea.tarea,
+                        texto: tarea.texto
+                    }
+                    formData.append(`tarea_${index}`, JSON.stringify(tareaData))
+                    
+                    tarea.fotos.forEach(foto => {
+                        formData.append('files', foto)
+                    })
+                })
+                
+                const response = await fetch('/api/maintenance/create', {
+                    method: 'POST',
+                    body: formData
+                })
+                
+                if (!response.ok) {
+                    throw new Error('Error al enviar el formulario')
+                }
+                
+                const result = await response.json()
+                this.showNotification('Informe generado correctamente')
+                
+                // Opcional: descargar archivos generados
+                if (result.pdf_path) {
+                    window.open(result.pdf_path, '_blank')
+                }
+                if (result.json_path) {
+                    window.open(result.json_path, '_blank')
+                }
+            } catch (error) {
+                this.showNotification(error.message, 'error')
+            }
+        },
+        resetForm() {
+            this.form = {
+                repository: {
+                    base_path: '',
+                    photos_dir: 'fotos',
+                    reports_dir: 'informes',
+                    json_dir: 'json',
+                    access_url: ''
+                },
+                ticket: '',
+                fecha_ticket: '',
+                instrumento: '',
+                solicitud: '',
+                mensajes: '',
+                fecha_realizacion: '',
+                operarios: [],
+                tareas: []
+            }
+            this.operariosInput = ''
+        }
+    },
+    watch: {
+        operariosInput(val) {
+            this.form.operarios = val.split(',').map(op => op.trim()).filter(op => op)
+        }
+    }
+}).mount('#app')
+</script>
+</html>
