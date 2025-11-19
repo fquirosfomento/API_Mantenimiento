@@ -315,6 +315,17 @@ Esto creará:
 
 Ver [DEPLOY.md](DEPLOY.md) para más opciones de despliegue.
 
+### Docker (recomendado)
+
+También puedes ejecutar la aplicación con Docker (recomendado para entornos reproducibles):
+
+```bash
+docker-compose up --build
+# luego abrir http://localhost:8001
+```
+
+La documentación específica está en `DOCKER.md`.
+
 ## 🐛 Solución de Problemas
 
 ### Error: "Address already in use"
